@@ -1,0 +1,35 @@
+{
+  "machine": {
+    "python": "3.12.3",
+    "os": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "cores": 1,
+    "gpu_used": false
+  },
+  "model": {
+    "type": "rules + char-ngram TF-IDF retrieval (no neural model)",
+    "model_size_mb": 0,
+    "llm": "not loaded (optional, see asha/llm.py)"
+  },
+  "package_size_kb": {
+    "code": 60.0,
+    "protocol_data": 15.8,
+    "register_csv": 39.8
+  },
+  "startup_ms_assistant_load": 19.8,
+  "ram_mb": {
+    "before_load": 14.5,
+    "after_load": 20.5,
+    "after_queries": 21.3
+  },
+  "answer_latency_ms": {
+    "queries_timed": 438,
+    "p50": 4.32,
+    "p95": 7.58,
+    "max": 13.02,
+    "mean": 4.6
+  },
+  "visit_plan_ms_for_551_rows": 6.0,
+  "visit_items": 193,
+  "note": "Measured on THIS machine. Re-run on the demo hardware. If you add a local LLM, its file size, RAM and latency must be added here."
+}

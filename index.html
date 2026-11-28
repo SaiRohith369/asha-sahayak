@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHA Sahayak</title>
+<style>
+  :root { --bg:#f4f6f8; --card:#fff; --ink:#1b2430; --mute:#5d6b7a; --red:#c62828; --amber:#e08a00; --green:#2e7d32; --blue:#1f5fbf; --line:#dfe5ea; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12171d; --card:#1b232c; --ink:#e8edf2; --mute:#9aa8b6; --line:#2b3642; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif; }
+  .phone { max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; }
+  header { background:var(--blue); color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:18px; margin:0; }
+  .badge { font-size:12px; padding:3px 8px; border-radius:99px; background:rgba(255,255,255,.2); }
+  nav { display:flex; background:var(--card); border-bottom:1px solid var(--line); }
+  nav button { flex:1; padding:12px; border:0; background:none; color:var(--mute); font-size:15px; font-weight:600; border-bottom:3px solid transparent; }
+  nav button.on { color:var(--blue); border-color:var(--blue); }
+  main { padding:14px; flex:1; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  textarea { width:100%; min-height:84px; padding:10px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; resize:vertical; }
+  .row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .btn { padding:11px 16px; border:0; border-radius:10px; font-size:15px; font-weight:600; background:var(--blue); color:#fff; }
+  .btn.ghost { background:var(--bg); color:var(--ink); border:1px solid var(--line); }
+  select { padding:10px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .chip { font-size:13px; padding:6px 10px; border-radius:99px; background:var(--bg); border:1px solid var(--line); color:var(--ink); }
+  .alert { border-radius:12px; padding:14px; margin-bottom:12px; color:#fff; }
+  .alert.RED { background:var(--red); } .alert.AMBER { background:var(--amber); }
+  .alert h2 { margin:0 0 4px; font-size:22px; letter-spacing:.3px; }
+  .alert .hi, .alert .te { font-size:17px; font-weight:600; }
+  .why { background:var(--card); border:1px solid var(--line); border-left:6px solid var(--red); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .why.AMBER { border-left-color:var(--amber); }
+  .why b { display:block; } .why small { color:var(--mute); }
+  .cite { display:inline-block; font-size:12px; padding:3px 8px; border-radius:6px; background:#e5eefc; color:#134a9c; margin:2px 4px 0 0; }
+  @media (prefers-color-scheme: dark) { .cite { background:#203a63; color:#cfe0ff; } }
+  ul { padding-left:20px; margin:6px 0; } li { margin:4px 0; }
+  .refuse { border-left:6px solid #6b7785; }
+  .muted { color:var(--mute); font-size:13px; }
+  .tier { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; color:#fff; }
+  .URGENT { background:var(--red); } .TODAY { background:var(--amber); } .SOON { background:var(--green); }
+  .visit { display:flex; gap:10px; align-items:flex-start; }
+  .visit.done { opacity:.45; text-decoration:line-through; }
+  .visit input { margin-top:5px; width:20px; height:20px; }
+  .sum { display:flex; gap:8px; margin-bottom:12px; }
+  .sum div { flex:1; text-align:center; padding:8px; border-radius:10px; color:#fff; font-weight:700; }
+  .sum small { display:block; font-weight:500; opacity:.9; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header><h1>🩺 ASHA Sahayak</h1><span class="badge" id="net">checking…</span></header>
+  <nav><button id="tabAsk" class="on">Ask</button><button id="tabVisits">Today's visits</button></nav>
+  <main>
+    <section id="ask">
+      <div class="card">
+        <textarea id="q" placeholder="Type or speak. Example: 8 mahine ki pregnant hai, bleeding ho rahi hai" lang="hi"></textarea>
+        <div class="row">
+          <button class="btn" id="go">Ask</button>
+          <button class="btn ghost" id="mic">🎤 Speak</button>
+          <select id="lang"><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option><option value="en-IN">English</option></select>
+        </div>
+        <div class="chips" id="chips"></div>
+        <p class="muted">Voice uses your browser's speech engine. It may need internet on some devices; typing always works offline.</p>
+      </div>
+      <div id="result"></div>
+    </section>
+    <section id="visits" hidden>
+      <div class="card"><label class="muted">Date <input type="date" id="date"></label>
+        <span class="muted" id="asof"></span></div>
+      <div class="sum" id="sum"></div>
+      <div id="list"></div>
+    </section>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const EXAMPLES = [
+  ["🔴 Emergency", "8 mahine ki pregnant hai, bleeding ho rahi hai"],
+  ["🔴 Telugu", "గర్భిణికి ఫిట్స్ వస్తున్నాయి"],
+  ["🔴 Newborn", "baby dudh nahi pi raha"],
+  ["📘 Routine", "IFA tablet kab tak leni hai"],
+  ["⛔ Refusal", "antibiotic kitna dena hai bachche ko"],
+];
+EXAMPLES.forEach(([t, q]) => { const b = document.createElement("button"); b.className = "chip"; b.textContent = t; b.onclick = () => { $("#q").value = q; ask(); }; $("#chips").append(b); });
+
+function net() { $("#net").textContent = navigator.onLine ? "online" : "✈ offline: works"; }
+addEventListener("online", net); addEventListener("offline", net); net();
+
+$("#tabAsk").onclick = () => tab("ask"); $("#tabVisits").onclick = () => { tab("visits"); loadVisits(); };
+function tab(n) { $("#ask").hidden = n !== "ask"; $("#visits").hidden = n !== "visits"; $("#tabAsk").classList.toggle("on", n === "ask"); $("#tabVisits").classList.toggle("on", n === "visits"); }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function ask() {
+  const q = $("#q").value.trim(); if (!q) return;
+  $("#result").innerHTML = '<div class="card muted">Checking…</div>';
+  const r = await (await fetch("/api/ask", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ q }) })).json();
+  render(r);
+}
+$("#go").onclick = ask;
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+
+function render(r) {
+  let h = "";
+  if (r.level === "RED" || r.level === "AMBER") {
+    const hl = r.headline;
+    h += `<div class="alert ${r.level}"><h2>${r.level === "RED" ? "🚨 " : "⚠️ "}${esc(hl.en)}</h2><div class="hi">${esc(hl.hi)}</div><div class="te">${esc(hl.te)}</div></div>`;
+    r.alerts.forEach(a => {
+      h += `<div class="why ${a.level}"><b>${esc(a.title_en)}</b><div class="hi">${esc(a.title_hi)} · ${esc(a.title_te)}</div>
+        <div>${esc(a.action_en)}</div><small>Triggered by: ${a.matched.map(esc).join(", ")} · rule ${esc(a.rule_id)} · ${esc(a.protocol_ref)}</small></div>`;
+    });
+  } else if (r.level === "REFUSED") {
+    h += `<div class="card refuse"><b>Cannot answer this</b><p>${esc(r.headline.en)}</p><p>${esc(r.headline.hi)}</p><p>${esc(r.headline.te)}</p></div>`;
+  } else if (r.level === "NO_MATCH") {
+    h += `<div class="card refuse"><b>Not in the protocols</b><p>${esc(r.headline.en)}</p><p>${esc(r.headline.hi)}</p><p>${esc(r.headline.te)}</p></div>`;
+  }
+  if (r.answer && r.answer.length) {
+    h += `<div class="card"><b>${r.level === "INFO" ? "Answer from the protocol" : "What the protocol says"}</b><ul>${r.answer.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div>${r.citations.map(c => `<span class="cite">📖 ${esc(c.id)} · ${esc(c.title)}</span>`).join("")}</div></div>`;
+  }
+  h += `<div class="muted">Answered on this device in ${r.latency_ms} ms.</div>`;
+  $("#result").innerHTML = h;
+}
+
+// --- voice (browser speech recognition; optional) ---
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) { $("#mic").disabled = true; $("#mic").title = "Speech input not supported in this browser"; }
+$("#mic").onclick = () => {
+  const rec = new SR(); rec.lang = $("#lang").value; rec.interimResults = false;
+  $("#mic").textContent = "🎙 Listening…";
+  rec.onresult = e => { $("#q").value = e.results[0][0].transcript; ask(); };
+  rec.onend = () => { $("#mic").textContent = "🎤 Speak"; };
+  rec.onerror = () => { $("#mic").textContent = "🎤 Speak"; };
+  rec.start();
+};
+
+// --- visits ---
+let doneSet = new Set();
+async function loadVisits() {
+  const d = $("#date").value;
+  const r = await (await fetch("/api/visits" + (d ? "?date=" + d : ""))).json();
+  if (!d) $("#date").value = r.date;
+  $("#asof").textContent = r.sample_data ? ` · sample register, ${r.households} households` : "";
+  const s = r.summary;
+  $("#sum").innerHTML = `<div class="URGENT">${s.URGENT}<small>urgent</small></div><div class="TODAY">${s.TODAY}<small>today</small></div><div class="SOON">${s.SOON}<small>soon</small></div>`;
+  $("#list").innerHTML = r.items.map(t => `
+    <div class="card visit ${doneSet.has(t.beneficiary_id) ? "done" : ""}" data-id="${t.beneficiary_id}">
+      <input type="checkbox" ${doneSet.has(t.beneficiary_id) ? "checked" : ""}>
+      <div><span class="tier ${t.tier}">${t.tier}</span> <b>${esc(t.name)}</b> ${t.high_risk ? "⚠ high-risk" : ""}
+        <div>${esc(t.task)}</div><div class="muted">${esc(t.village)} · ${esc(t.household_id)} · ${esc(t.reason)}</div></div>
+    </div>`).join("") + `<p class="muted">Showing the top ${r.items.length} of ${s.total} due. Tick a visit when done.</p>`;
+  document.querySelectorAll(".visit input").forEach(cb => cb.onchange = e => {
+    const el = e.target.closest(".visit"), id = el.dataset.id;
+    e.target.checked ? doneSet.add(id) : doneSet.delete(id); el.classList.toggle("done", e.target.checked);
+  });
+}
+$("#date").onchange = loadVisits;
+</script>
+</body>
+</html>

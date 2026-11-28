@@ -1,0 +1,4 @@
+flask>=3.0
+# optional
+psutil          # more accurate RAM numbers in scripts/benchmark.py
+# llama-cpp-python   # only if you add a local GGUF model (see asha/llm.py)

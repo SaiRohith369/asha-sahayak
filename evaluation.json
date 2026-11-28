@@ -1,0 +1,17 @@
+{
+  "danger_recall": 1.0,
+  "danger_positives": 83,
+  "missed": 0,
+  "danger_recall_by_lang": {
+    "en": "29/29",
+    "hi": "34/34",
+    "te": "20/20"
+  },
+  "false_alarm_rate_on_routine": 0.0,
+  "routine_questions": 34,
+  "false_alarms": 0,
+  "answer_correct_section": "18/18",
+  "citation_coverage_on_answers": "18/18",
+  "refusal_accuracy": "6/6",
+  "out_of_scope_accuracy": "5/5"
+}

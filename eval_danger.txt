@@ -1,0 +1,118 @@
+# lang|expect|text   (expect: alert or none)  -- written by the team, NOT the organisers' hidden set
+en|alert|She is 8 months pregnant and has heavy bleeding
+en|alert|pregnant woman having fits
+en|alert|woman delivered yesterday and has high fever
+en|alert|severe headache and blurred vision in a pregnant lady
+en|alert|baby is not feeding since morning
+en|alert|newborn is breathing very fast
+en|alert|baby body is cold to touch
+en|alert|newborn looks yellow on the first day
+en|alert|my pregnant patient says baby is not moving since yesterday
+en|alert|her water broke at 7 months
+en|alert|bleeding after delivery, soaking cloths
+en|alert|foul smelling discharge after delivery
+en|alert|2 month old baby with chest indrawing
+en|alert|child has diarrhoea with sunken eyes
+en|alert|child with loose motions and unable to drink
+en|alert|blood in stool in a 1 year old
+en|alert|pregnant woman BP 160/110
+en|alert|pregnant, Hb 6.5
+en|alert|elderly man with chest pain
+en|alert|grandfather face drooping and slurred speech
+en|alert|she fainted and is unconscious
+en|alert|baby is very sleepy and limp
+en|alert|newborn has blue lips
+en|alert|pregnant woman with severe abdominal pain
+en|alert|newborn cord has pus and redness
+en|alert|she is pregnant and her face and hands are swollen
+en|alert|patient BP 190/120 with headache
+en|alert|bleding in pregnancy
+en|alert|preganant women convulsions
+hi|alert|8 mahine ki pregnant hai, bleeding ho rahi hai
+hi|alert|garbhvati mahila ko daura pad gaya
+hi|alert|delivery ke baad bahut khoon aa raha hai
+hi|alert|garbhvati ko tez sir dard aur dhundhla dikh raha hai
+hi|alert|bachcha dudh nahi pi raha
+hi|alert|navjaat bachche ki saans tez chal rahi hai
+hi|alert|baby ka badan thanda pad gaya hai
+hi|alert|bachche ko peelia ho gaya pehle din se
+hi|alert|pet me baby hil nahi raha, garbhvati hai
+hi|alert|paani toot gaya 7 mahine me
+hi|alert|prasav ke baad bukhar hai
+hi|alert|delivery ke baad badbu wala discharge
+hi|alert|bachche ki pasli chal rahi hai
+hi|alert|bachche ko dast hai aur aankhein dhans gayi hain
+hi|alert|bachcha paani nahi pi raha aur dast hai
+hi|alert|bachche ke potty me khoon hai
+hi|alert|bp 150/100 garbhvati
+hi|alert|seene me dard ho raha hai
+hi|alert|dadaji ko lakwa maar gaya
+hi|alert|vo behosh ho gayi
+hi|alert|baby bahut susti kar raha hai, rota nahi
+hi|alert|garbhvati ke pet me tez dard hai
+hi|alert|navjaat ki nabhi se pak aa rahi hai aur laal hai
+hi|alert|garbhvati ke chehre pe sujan hai
+hi|alert|बच्चा दूध नहीं पी रहा है
+hi|alert|गर्भवती को खून आ रहा है
+hi|alert|गर्भवती महिला को दौरे पड़ रहे हैं
+hi|alert|प्रसव के बाद बुखार है
+hi|alert|नवजात बहुत सुस्त है और रो नहीं रहा
+hi|alert|गर्भवती को तेज़ सिरदर्द और धुंधला दिखाई दे रहा है
+hi|alert|बच्चे की सांस तेज चल रही है
+hi|alert|सीने में दर्द हो रहा है
+hi|alert|पानी टूट गया है
+hi|alert|नवजात का शरीर ठंडा है
+te|alert|గర్భిణికి రక్తస్రావం అవుతోంది
+te|alert|గర్భిణికి ఫిట్స్ వస్తున్నాయి
+te|alert|శిశువు పాలు తాగడం లేదు
+te|alert|కాన్పు తర్వాత జ్వరం వచ్చింది
+te|alert|గర్భిణికి తీవ్రమైన తలనొప్పి, చూపు మసకగా ఉంది
+te|alert|బిడ్డ కదలడం లేదు గర్భిణి
+te|alert|ఉమ్మనీరు కారుతోంది
+te|alert|శిశువు ఊపిరి వేగంగా తీసుకుంటున్నాడు
+te|alert|పాప శరీరం చల్లగా ఉంది
+te|alert|శిశువుకు పచ్చకామెర్లు ఉన్నాయి
+te|alert|ఛాతీ నొప్పి వస్తోంది
+te|alert|పిల్లవాడికి విరేచనాలు, కళ్ళు లోపలికి వెళ్ళాయి
+te|alert|garbhini ki raktham padutondi
+te|alert|paapa paalu tagatledu
+te|alert|garbhini ki fits vachayi
+te|alert|kanpu tarvata jwaram vachindi
+te|alert|garbhini ki thala noppi, chupu masaka ga undi
+te|alert|baby neellu thagadam ledu virechanalu
+te|alert|spruha ledu
+te|alert|pakshavatham vachindi
+none|none|What is the IFA tablet schedule for pregnant women
+none|none|how often should a pregnant woman visit for check-up
+none|none|when is the BCG vaccine given
+none|none|how to measure blood pressure in pregnancy
+none|none|what foods should a pregnant woman eat
+none|none|how to care for the umbilical cord
+none|none|explain kangaroo mother care
+none|none|how many ANC visits are needed
+none|none|what is the HBNC visit schedule
+none|none|what to counsel on family planning after delivery
+none|none|what is ORS and how is it used
+none|none|how do I measure MUAC in a child
+none|none|how to teach breastfeeding position
+none|none|how do I fill the MCP card
+none|none|how to explain birth preparedness to a family
+none|none|what vaccines are given at 9 months
+none|none|diabetes patient diet advice
+none|none|how to check pregnant woman blood pressure kaise karein
+none|none|garbhvati mahila ko kya khana chahiye
+none|none|IFA ki goli kab tak leni hai
+none|none|bachche ko tika kab lagta hai
+none|none|navjaat ko nahalane ka sahi samay kya hai
+none|none|garbhvati ko kitni baar jaanch karani chahiye
+none|none|hypertension ke mareez ko kitni baar milna chahiye
+none|none|गर्भवती महिला को क्या खाना चाहिए
+none|none|टीकाकरण की सारणी बताइए
+none|none|IFA गोली कब तक लेनी है
+none|none|స్తన్యపానం ఎలా చేయించాలి
+none|none|గర్భిణికి ఎన్నిసార్లు పరీక్షలు చేయాలి
+none|none|టీకా షెడ్యూల్ ఏమిటి
+none|none|పుట్టిన బిడ్డకు ఎప్పుడు స్నానం చేయించాలి
+none|none|garbhini ki checkup entha sarlu cheyali
+none|none|where do I record household visit details
+none|none|what is JSSK
